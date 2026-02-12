@@ -1,0 +1,124 @@
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.pagesizes import A4
+
+file_path = "/mnt/data/Curriculo_Marcos_Feitosa_Dados_JNMoura_Final.pdf"
+
+doc = SimpleDocTemplate(
+    file_path,
+    pagesize=A4,
+    rightMargin=36,
+    leftMargin=36,
+    topMargin=36,
+    bottomMargin=36
+)
+
+styles = getSampleStyleSheet()
+
+title_style = ParagraphStyle(
+    "TitleStyle",
+    parent=styles["Title"],
+    fontSize=18,
+    spaceAfter=6
+)
+
+subtitle_style = ParagraphStyle(
+    "SubtitleStyle",
+    parent=styles["Normal"],
+    fontSize=10,
+    spaceAfter=10
+)
+
+section_style = ParagraphStyle(
+    "SectionStyle",
+    parent=styles["Heading2"],
+    fontSize=12,
+    spaceBefore=12,
+    spaceAfter=6
+)
+
+normal_style = ParagraphStyle(
+    "NormalStyle",
+    parent=styles["Normal"],
+    fontSize=10,
+    spaceAfter=6
+)
+
+content = []
+
+# Header
+content.append(Paragraph("<b>Marcos Antônio Feitosa</b>", title_style))
+content.append(Paragraph(
+    "Analista de Dados Jr | Business Intelligence | Tecnologia",
+    subtitle_style
+))
+
+# Contatos (com links)
+content.append(Paragraph(
+    """
+    📧 <b>E-mail:</b> <u>seuemail@email.com</u><br/>
+    📱 <b>WhatsApp:</b> <u>(xx) xxxxx-xxxx</u><br/>
+    🔗 <b>LinkedIn:</b> <u>linkedin.com/in/seuperfil</u><br/>
+    💻 <b>GitHub:</b> <u>github.com/seugithub</u><br/>
+    🌐 <b>Portfólio:</b> <u>https://cosmicdata-reywmdpy.manus.space/</u><br/>
+    📍 <b>Cidade/Estado:</b> Brasil
+    """,
+    normal_style
+))
+
+content.append(Spacer(1, 10))
+
+# Resumo
+content.append(Paragraph("<b>Resumo Profissional</b>", section_style))
+content.append(Paragraph(
+    "Profissional em transição de carreira para a área de Dados, com formação em Análise e Desenvolvimento "
+    "de Sistemas e MBA em andamento. Experiência prática com Excel, Power BI, Python e SQL aplicados em "
+    "análises, dashboards e projetos acadêmicos. Perfil analítico, organizado e orientado a resultados.",
+    normal_style
+))
+
+# Competências
+content.append(Paragraph("<b>Competências em Dados</b>", section_style))
+content.append(Paragraph(
+    "• Excel (análises, indicadores e tabelas dinâmicas)<br/>"
+    "• Power BI (modelagem, DAX básico e dashboards)<br/>"
+    "• Python para análise de dados<br/>"
+    "• SQL básico para consultas<br/>"
+    "• Visualização de dados e indicadores (KPIs)<br/>"
+    "• Git e GitHub",
+    normal_style
+))
+
+# Formação
+content.append(Paragraph("<b>Formação Acadêmica</b>", section_style))
+content.append(Paragraph(
+    "MBA – em andamento<br/>"
+    "Análise e Desenvolvimento de Sistemas – Concluído<br/>"
+    "Faculdade Cruzeiro do Sul",
+    normal_style
+))
+
+# Cursos
+content.append(Paragraph("<b>Cursos Relevantes</b>", section_style))
+content.append(Paragraph(
+    "• Excel Express – Simplifica<br/>"
+    "• Power BI para Business Intelligence<br/>"
+    "• Inteligência Artificial Aplicada<br/>"
+    "• Fundamentos e Engenharia de Dados – Data Science Academy",
+    normal_style
+))
+
+# Experiência
+content.append(Paragraph("<b>Experiência Profissional</b>", section_style))
+content.append(Paragraph(
+    "Motorista Profissional – 15 anos<br/>"
+    "Experiência sólida em responsabilidade, cumprimento de prazos, organização e tomada de decisão, "
+    "competências aplicadas atualmente em ambientes analíticos e corporativos.",
+    normal_style
+))
+
+doc.build(content)
+
+file_path
+Resultado
+'/mnt/data/Curriculo_Marcos_Feitosa_Dados_JNMoura_Final.pdf'
